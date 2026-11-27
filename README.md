@@ -1,7 +1,7 @@
 # Tripling the Single-Ring Quadratic Lower Bound for Signed Maxwell Equilibria: $M(n) \ge (\frac{3}{4} - o(1)) n^2$
 
 [![CI](https://github.com/ivan-fr/maxwell-signed-quadratic/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan-fr/maxwell-signed-quadratic/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24587527.svg)](https://doi.org/10.5281/zenodo.24587527)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24588868.svg)](https://doi.org/10.5281/zenodo.24588868)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **Main Theorem.** For $n$ signed point charges in $\mathbb{R}^3$ arranged in the **single-ring plus axial** architecture ($1$ regular equatorial $M$-gon plus $M + 1$ symmetric axial charges, $n = 2M + 1$), the maximum number $M(n)$ of isolated, strictly nondegenerate electrostatic equilibria satisfies, for every odd $M \ge 3$:
@@ -13,8 +13,8 @@
 > *Scope note:* For unrestricted signed-charge geometries as $n \to \infty$, Shiva Kintali's subsequent two-perpendicular-rays construction (*A Cubic Lower Bound for Electrostatic Equilibria: Failure of the Real-Charge Morse Maxwell Bound*, Aug. 2026) achieves a **cubic** asymptotic lower bound $M(n) \ge (\frac{1}{48} - o(1)) n^3$ (violating $(n-1)^2$ for $n = 41$ and all $n \ge 43$). The present work resolves the exact perturbative ceiling ($\frac{1}{4} n^2$) and non-perturbative three-shell + generalized ABK mechanism ($\frac{3}{4} n^2$) of the single-ring plus axial architecture, yielding strong explicit certified small-$n$ bounds (e.g., $219$ at $n = 19$ and $333$ at $n = 23$) with full Lean 4.36.0 formalization and 450–750 digit finite 3D Coulomb verification.
 
 **Author:** Ivan Besevic (ESIEE-IT, France — `ivan.besevic@edu.esiee-it.fr`, ORCID: [`0009-0004-4124-1465`](https://orcid.org/0009-0004-4124-1465))  
-**Zenodo Preprint & Archive (v1.0.0):** [`10.5281/zenodo.24587527`](https://doi.org/10.5281/zenodo.24587527) (Concept DOI: [`10.5281/zenodo.24587526`](https://doi.org/10.5281/zenodo.24587526))  
-**HexagonMath:** [`hexagon:2611.01192`](https://hexagonmath.org/submit/fbba2cae-91ef-42db-a142-4766d43a72e7)  
+**Zenodo Preprint & Archive (v1.0.0):** [`10.5281/zenodo.24588868`](https://doi.org/10.5281/zenodo.24588868) (Concept DOI: [`10.5281/zenodo.24588867`](https://doi.org/10.5281/zenodo.24588867))  
+**HexagonMath:** [`hexagon:2611.01192`](https://hexagonmath.org/submit/8038bdf9-376d-4d4a-bae4-cca93f460335)  
 **License:** MIT License
 
 ---
