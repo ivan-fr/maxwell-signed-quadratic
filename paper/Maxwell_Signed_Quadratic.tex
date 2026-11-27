@@ -13,7 +13,7 @@
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
-  pdftitle={Tripling the Quadratic Lower Bound for Signed Maxwell Equilibria via Three-Shell Sectoral-Zonal Resonance and Generalized Arathoon-Ball-Kvalheim Hyperbolas},
+  pdftitle={Tripling the Single-Ring Quadratic Lower Bound for Signed Maxwell Equilibria via Three-Shell Sectoral-Zonal Resonance and Generalized Arathoon-Ball-Kvalheim Hyperbolas},
   pdfauthor={Ivan Besevic}
 }
 
@@ -32,8 +32,8 @@
 \DeclareMathOperator{\RePart}{Re}
 \DeclareMathOperator{\sgn}{sgn}
 
-\title[Tripling the Quadratic Lower Bound for Signed Maxwell Equilibria]{%
-Tripling the Quadratic Lower Bound for Signed Maxwell Equilibria:
+\title[Tripling the Single-Ring Quadratic Lower Bound for Signed Maxwell Equilibria]{%
+Tripling the Single-Ring Quadratic Lower Bound for Signed Maxwell Equilibria:
 \texorpdfstring{$M(n) \ge (\tfrac{3}{4} - o(1))\, n^2$}{M(n) >= (3/4 - o(1)) n^2}
 via Three-Shell Sectoral--Zonal Resonance and Generalized
 Arathoon--Ball--Kvalheim Hyperbolas}
@@ -56,36 +56,44 @@ electrostatic equilibrium points of $n$ signed point charges in $\R^3$.
 Following the July 2026 refutation of Maxwell's 1873 upper bound
 $M(n) \le (n-1)^2$ by Arathoon, Ball, and Kvalheim ($M^+(5) \ge 24 > 16$),
 Shiva Kintali (August 2026) established the first quadratic lower bound
-$M(n) \ge \frac{1}{4} n^2 - n + 1$ for signed charges by perturbatively
-breaking $N/2$ critical circles of an axisymmetric harmonic polynomial with a
-regular equatorial $N$-gon.
+$M(n) \ge \frac{1}{4} n^2 - n + 1$ for signed charges in the single-ring plus
+axial architecture by perturbatively breaking $N/2$ critical circles of an
+axisymmetric harmonic polynomial with a regular equatorial $N$-gon, and
+subsequently established an unrestricted cubic asymptotic lower bound
+$M(n) \ge (\frac{1}{48} - o(1)) n^3$ using signed charges distributed along
+two perpendicular rays.
 
-In this paper we first prove a sharp topological ceiling showing that any
+In this paper we analyze the sharp topological and non-perturbative structure
+of single-ring plus axial configurations ($1$ equatorial ring plus $K$ axial
+charges). We first prove a sharp topological ceiling showing that any
 \emph{perturbative} ($\varepsilon \to 0$) single-ring plus axial configuration
 of $n = K + M$ charges satisfies $2M c_{\mathrm{circ}} \le (n+1)^2/4$ via the
 2D Poincar\'e--Hopf index balance in the $(r, z)$ plane, explaining why
-$\frac{1}{4} n^2$ is asymptotically sharp in the perturbative regime. We then
-break this ceiling by operating in the \emph{non-perturbative}
+$\frac{1}{4} n^2$ is asymptotically sharp in the perturbative single-ring
+regime. We then break this ceiling by operating in the \emph{non-perturbative}
 ($\varepsilon = \Theta(1)$) dihedral half-plane regime where
 $\Delta_{(r, z)} V = -r^{-2} \partial_{\theta\theta} V \neq 0$. Combining
 three geometrically separated radial shells ($R_0 \ll 1 \ll R_2$) with an
 intermediate-scale generalized Arathoon--Ball--Kvalheim (ABK) hyperbola under
 the unique optimal sign pattern dictated by a Descartes axial--equatorial
 sign-variation conservation law ($S_z + S_r = P - 1$), we construct for every
-odd $M \ge 3$ an explicit configuration of $n = 2M + 1$ signed point charges
-admitting at least
+odd $M \ge 3$ an explicit single-ring plus axial configuration of
+$n = 2M + 1$ signed point charges admitting at least
 \[
   M(2M + 1) \ge 3M^2 - 3M + 3
   = \frac{3}{4} n^2 - 3n + \frac{21}{4}
   = 3\!\left(\frac{n^2}{4} - n + 1\right) + \frac{9}{4}
 \]
 strictly nondegenerate 3D electrostatic equilibria, and hence
-$M(n) \ge (\frac{3}{4} - o(1)) n^2$ for every integer $n \ge 7$. This triples
-Kintali's quadratic lower bound asymptotically (and strictly exceeds $3\times$
-his bound at every odd $M \ge 3$), overtakes the ABK linear $10n$ slope
-already at $n = 19$ ($219 > 190$), and unifies the ABK $M = 3$ bifurcation
-with all odd $M \ge 3$. All core analytical, algebraic, and asymptotic
-theorems are formally machine-checked in Lean~4.36.0 (\texttt{Mathlib4}, zero
+$M(n) \ge (\frac{3}{4} - o(1)) n^2$ for every integer $n \ge 7$. While
+asymptotically superseded for large $n$ by Kintali's two-ray cubic bound
+$(\frac{1}{48} - o(1)) n^3$, our single-ring construction triples Kintali's
+single-ring quadratic bound asymptotically (and strictly exceeds $3\times$
+that bound at every odd $M \ge 3$), overtakes the ABK linear $10n$ slope
+already at $n = 19$ ($219 > 190$), provides strong explicit certified bounds
+for moderate $n$, and unifies the ABK $M = 3$ bifurcation with all odd
+$M \ge 3$. All core analytical, algebraic, and asymptotic theorems are
+formally machine-checked in Lean~4.36.0 (\texttt{Mathlib4}, zero
 \texttt{sorry}, strictly standard axioms), and exact finite 3D Coulomb
 potentials are independently verified to $450$--$750$ decimal digits for
 $n \in \{7, 11, 15, 19, 23\}$ (yielding $21, 63, 129, 219, 333$ nondegenerate
@@ -121,15 +129,29 @@ superlinear positive-charge lower bound
 $M^+(n) \ge (3.596 \times 10^{-4} - o(1)) n^{3/2}$~\cite{KintaliSuperlinear}
 (recently improved by a factor of $> 2{,}621\times$ to
 $M^+_{S^2}(n) \ge (\frac{2\sqrt{2}}{3} - o(1)) n^{3/2} \approx 0.9428\, n^{3/2}$
-in~\cite{BesevicPosAsymp}) and the first quadratic lower bound for signed
-charges~\cite{KintaliQuad}:
+in~\cite{BesevicPosAsymp}) and two landmark asymptotic lower bounds for signed
+charges: first, a single-ring plus axial quadratic lower bound~\cite{KintaliQuad},
 \begin{equation}\label{eq:kintali-quad}
   M(n) \ge \frac{1}{4} n^2 - n + 1
-  \qquad (n \ge 8,\; n \equiv 0 \pmod 4).
+  \qquad (n \ge 8,\; n \equiv 0 \pmod 4),
 \end{equation}
+and subsequently an unrestricted two-perpendicular-rays cubic lower
+bound~\cite{KintaliCubic},
+\begin{equation}\label{eq:kintali-cubic}
+  M(n) \ge \left(\frac{1}{48} - o(1)\right) n^3,
+\end{equation}
+which violates the quadratic Maxwell bound $(n-1)^2$ for $n = 41$ and all
+$n \ge 43$.
 
-Our first result explains why~\eqref{eq:kintali-quad} cannot be improved
-within the perturbative axisymmetric paradigm.
+Although~\eqref{eq:kintali-cubic} supersedes all quadratic bounds
+asymptotically as $n \to \infty$, the single-ring plus axial architecture
+underlying both~\cite{ABK26} ($M = 3$) and~\cite{KintaliQuad} raises two
+fundamental structural questions: (i)~why does perturbative axisymmetry stop
+at $\frac{1}{4} n^2$, and (ii)~what is the true non-perturbative equilibrium
+yield of a single equatorial $M$-gon coupled to axial charges, especially in
+the moderate-$n$ regime ($n \lesssim 35$) where cubic constructions have not
+yet taken over? Our first result answers~(i) by proving that~\eqref{eq:kintali-quad}
+is asymptotically sharp within the perturbative axisymmetric paradigm.
 
 \begin{proposition}[Perturbative Axisymmetric Poincar\'e--Hopf Ceiling]\label{prop:ceiling}
 Let $V_{\mathrm{axi}}(r, z)$ be the axisymmetric potential of $K$ signed point
@@ -451,6 +473,12 @@ Preprint (Aug.\ 2026).
 \bibitem{KintaliQuad}
 S.~Kintali,
 \emph{A quadratic lower bound for Maxwell's equilibrium problem},
+Preprint (Aug.\ 2026).
+
+\bibitem{KintaliCubic}
+S.~Kintali,
+\emph{A cubic lower bound for electrostatic equilibria: Failure of the
+real-charge Morse Maxwell bound},
 Preprint (Aug.\ 2026).
 
 \bibitem{Maxwell1873}
