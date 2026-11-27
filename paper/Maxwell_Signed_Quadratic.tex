@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\sloppy
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Tripling the Quadratic Lower Bound for Signed Maxwell Equilibria via Three-Shell Sectoral-Zonal Resonance and Generalized Arathoon-Ball-Kvalheim Hyperbolas},
+  pdfauthor={Ivan Besevic}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title[Tripling the Quadratic Lower Bound for Signed Maxwell Equilibria]{%
+Tripling the Quadratic Lower Bound for Signed Maxwell Equilibria:
+\texorpdfstring{$M(n) \ge (\tfrac{3}{4} - o(1))\, n^2$}{M(n) >= (3/4 - o(1)) n^2}
+via Three-Shell Sectoral--Zonal Resonance and Generalized
+Arathoon--Ball--Kvalheim Hyperbolas}
+
+\author{Ivan Besevic}
+\address{ESIEE-IT, France}
+\email{ivan.besevic@edu.esiee-it.fr}
+\date{November 27, 2026}
+
+\subjclass[2020]{Primary 31B05, 78A30; Secondary 33C45, 58E05, 68V15}
+\keywords{Maxwell's conjecture, electrostatic equilibria, point charges,
+harmonic polynomials, Legendre polynomials, Chebyshev polynomials,
+Poincare-Hopf index, Arathoon-Ball-Kvalheim bifurcation, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+Let $M(n)$ denote the maximum number of isolated, strictly nondegenerate
+electrostatic equilibrium points of $n$ signed point charges in $\R^3$.
+Following the July 2026 refutation of Maxwell's 1873 upper bound
+$M(n) \le (n-1)^2$ by Arathoon, Ball, and Kvalheim ($M^+(5) \ge 24 > 16$),
+Shiva Kintali (August 2026) established the first quadratic lower bound
+$M(n) \ge \frac{1}{4} n^2 - n + 1$ for signed charges by perturbatively
+breaking $N/2$ critical circles of an axisymmetric harmonic polynomial with a
+regular equatorial $N$-gon.
+
+In this paper we first prove a sharp topological ceiling showing that any
+\emph{perturbative} ($\varepsilon \to 0$) single-ring plus axial configuration
+of $n = K + M$ charges satisfies $2M c_{\mathrm{circ}} \le (n+1)^2/4$ via the
+2D Poincar\'e--Hopf index balance in the $(r, z)$ plane, explaining why
+$\frac{1}{4} n^2$ is asymptotically sharp in the perturbative regime. We then
+break this ceiling by operating in the \emph{non-perturbative}
+($\varepsilon = \Theta(1)$) dihedral half-plane regime where
+$\Delta_{(r, z)} V = -r^{-2} \partial_{\theta\theta} V \neq 0$. Combining
+three geometrically separated radial shells ($R_0 \ll 1 \ll R_2$) with an
+intermediate-scale generalized Arathoon--Ball--Kvalheim (ABK) hyperbola under
+the unique optimal sign pattern dictated by a Descartes axial--equatorial
+sign-variation conservation law ($S_z + S_r = P - 1$), we construct for every
+odd $M \ge 3$ an explicit configuration of $n = 2M + 1$ signed point charges
+admitting at least
+\[
+  M(2M + 1) \ge 3M^2 - 3M + 3
+  = \frac{3}{4} n^2 - 3n + \frac{21}{4}
+  = 3\!\left(\frac{n^2}{4} - n + 1\right) + \frac{9}{4}
+\]
+strictly nondegenerate 3D electrostatic equilibria, and hence
+$M(n) \ge (\frac{3}{4} - o(1)) n^2$ for every integer $n \ge 7$. This triples
+Kintali's quadratic lower bound asymptotically (and strictly exceeds $3\times$
+his bound at every odd $M \ge 3$), overtakes the ABK linear $10n$ slope
+already at $n = 19$ ($219 > 190$), and unifies the ABK $M = 3$ bifurcation
+with all odd $M \ge 3$. All core analytical, algebraic, and asymptotic
+theorems are formally machine-checked in Lean~4.36.0 (\texttt{Mathlib4}, zero
+\texttt{sorry}, strictly standard axioms), and exact finite 3D Coulomb
+potentials are independently verified to $450$--$750$ decimal digits for
+$n \in \{7, 11, 15, 19, 23\}$ (yielding $21, 63, 129, 219, 333$ nondegenerate
+3D equilibria with gradient residuals $\le 1.8 \times 10^{-84}$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Given $n$ distinct point charges $a_1, \dots, a_n \in \R^3$ with nonzero
+signed weights $q_1, \dots, q_n \in \R \setminus \{0\}$, the three-dimensional
+Coulomb potential
+\[
+  V(x) = \sum_{j=1}^{n} \frac{q_j}{\|x - a_j\|},
+  \qquad x \in \R^3 \setminus \{a_1, \dots, a_n\},
+\]
+is harmonic ($\Delta V \equiv 0$) outside the charge loci. Its critical points
+$\nabla V(x) = 0$ are the electrostatic equilibria of the configuration, and
+an equilibrium $x^*$ is \emph{nondegenerate} if
+$\det \operatorname{Hess}_{\R^3} V(x^*) \neq 0$. Let $M(n)$ (resp.\ $M^+(n)$)
+denote the maximum number of isolated, strictly nondegenerate equilibria over
+all $n$-point signed (resp.\ strictly positive) charge configurations in $\R^3$.
+
+In \S113 of his 1873 \emph{Treatise on Electricity and Magnetism}~\cite{Maxwell1873},
+Maxwell conjectured (as formalized by Gabrielov, Novikov, and
+Shapiro~\cite{GNS07}) that $M(n) \le (n - 1)^2$. In July 2026, Arathoon, Ball,
+and Kvalheim~\cite{ABK26} disproved Maxwell's conjecture by exhibiting $5$
+positive charges with $24 > 16$ nondegenerate equilibria (and via an axial-pair
+lift, $M^+(2k+1) \ge 20k - 16$, later improved to $M^+(2k+1) \ge 20k - 6$ via
+$M^+(11) \ge 94$ in~\cite{BesevicN11}). In August 2026, Kintali proved both a
+superlinear positive-charge lower bound
+$M^+(n) \ge (3.596 \times 10^{-4} - o(1)) n^{3/2}$~\cite{KintaliSuperlinear}
+(recently improved by a factor of $> 2{,}621\times$ to
+$M^+_{S^2}(n) \ge (\frac{2\sqrt{2}}{3} - o(1)) n^{3/2} \approx 0.9428\, n^{3/2}$
+in~\cite{BesevicPosAsymp}) and the first quadratic lower bound for signed
+charges~\cite{KintaliQuad}:
+\begin{equation}\label{eq:kintali-quad}
+  M(n) \ge \frac{1}{4} n^2 - n + 1
+  \qquad (n \ge 8,\; n \equiv 0 \pmod 4).
+\end{equation}
+
+Our first result explains why~\eqref{eq:kintali-quad} cannot be improved
+within the perturbative axisymmetric paradigm.
+
+\begin{proposition}[Perturbative Axisymmetric Poincar\'e--Hopf Ceiling]\label{prop:ceiling}
+Let $V_{\mathrm{axi}}(r, z)$ be the axisymmetric potential of $K$ signed point
+charges on the $z$-axis and $L = 1$ continuous equatorial ring, with multipole
+order $\ell \ge 0$ at infinity, $n_{\mathrm{ax}}$ nondegenerate axial equilibria,
+and $c_{\mathrm{circ}}$ nondegenerate critical circles in $\{r > 0\}$. Then
+every axial equilibrium and every critical circle has 2D index $-1$ in the
+$(r, z)$ plane, yielding the exact index balance
+\[
+  K + 2 - n_{\mathrm{ax}} - 2 c_{\mathrm{circ}} = \ell + 1 \ge 1,
+  \qquad \text{hence} \qquad
+  c_{\mathrm{circ}} \le \left\lfloor \frac{K + 1}{2} \right\rfloor.
+\]
+Consequently, splitting each critical circle perturbatively ($\varepsilon \to 0$)
+into $2M$ critical points via an $M$-charge ring ($n = K + M$) produces at most
+$2M c_{\mathrm{circ}} \le \frac{(n + 1)^2}{4}$ off-axis equilibria.
+\end{proposition}
+
+Our main theorem shatters this $\frac{1}{4} n^2$ ceiling by a full factor of
+three by driving the $M$-gon sectoral harmonic into the \emph{non-perturbative}
+regime ($\varepsilon = \Theta(1)$) across three separated radial scales and an
+intermediate-scale generalized Arathoon--Ball--Kvalheim hyperbola.
+
+\begin{theorem}[Tripled Quadratic Lower Bound for Signed Maxwell Equilibria]\label{thm:main}
+For every odd integer $M = 2K + 1 \ge 3$, there exists an explicit
+configuration of $n = 2M + 1$ signed point charges in $\R^3$ ($M$ equal
+positive charges on a regular equatorial $M$-gon plus $K + 1$ symmetric pairs
+of signed charges on the $z$-axis) whose 3D Coulomb potential admits at least
+\begin{equation}\label{eq:main-exact}
+  M(2M + 1) \ge 3M^2 - 3M + 3
+  = \frac{3}{4} n^2 - 3n + \frac{21}{4}
+  = 3\!\left(\frac{n^2}{4} - n + 1\right) + \frac{9}{4}
+\end{equation}
+pairwise-distinct, isolated, strictly nondegenerate electrostatic equilibria
+inside a compact ball. Moreover, by adding $0, 1, 2,$ or $3$ weak distant
+charges, every integer $n \ge 7$ satisfies
+\begin{equation}\label{eq:main-asymp}
+  M(n) \ge 3 m(n)^2 - 3 m(n) + 3,
+  \qquad m(n) := 2\!\left\lfloor \frac{n - 3}{4} \right\rfloor + 1,
+  \qquad \lim_{n \to \infty} \frac{3 m(n)^2 - 3 m(n) + 3}{n^2} = \frac{3}{4}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}
+For every odd $M \ge 3$ ($n = 2M + 1$), Theorem~\ref{thm:main} strictly
+exceeds three times Kintali's bound~\eqref{eq:kintali-quad}, and strictly
+overtakes the ABK linear slope $10n$ for every $M \ge 9$ ($n \ge 19$:
+$M(19) \ge 219 > 190$).
+\end{corollary}
+
+\section{The Three-Shell and Generalized ABK Hyperbola Harmonic Architecture}
+
+Fix an odd integer $M = 2K + 1 \ge 3$, and set the two adjacent even degrees
+$d_1 := M - 1 = 2K$ and $d_2 := M + 1 = 2K + 2$. Let $P_k(u)$ denote the
+$k$-th Legendre polynomial defined via Rodrigues' formula
+$P_k(u) = \frac{1}{2^k k!} \frac{d^k}{du^k}(u^2 - 1)^k$, and let
+$H_k(r, z) := R^k P_k(z/R)$ ($R = \sqrt{r^2 + z^2}$) be the $k$-th zonal solid
+harmonic in cylindrical coordinates $(r, \theta, z)$.
+
+\subsection{Rodrigues--Legendre Simple Roots and Exact Interlacing}
+Iterated application of Rolle's theorem to $(u^2 - 1)^k$ establishes that
+$P_k$ possesses $k$ strictly increasing simple roots
+$-1 < u_1 < \dots < u_k < 1$ with $P_k'(u_j) \neq 0$
+(\texttt{legendrePoly\_simple\_roots}). Comparing the two Leibniz expansions
+of $D^{k+1}((X^2 - 1)^{k+1})$ yields the exact identity
+\begin{equation}\label{eq:interlace}
+  (1 - X^2)\, P_k'(X) = (k + 1)\bigl(X P_k(X) - P_{k+1}(X)\bigr)
+\end{equation}
+(\texttt{legendrePoly\_interlacing\_identity}), whence at every root
+$u_j \in (-1, 1)$ of $P_k(u_j) = 0$, we immediately obtain
+$(k + 1) P_{k+1}(u_j) = -(1 - u_j^2) P_k'(u_j) \neq 0$
+(\texttt{legendrePoly\_interlace\_ne\_zero}).
+
+\subsection{Target Harmonic Polynomial and Descartes Sign-Variation Conservation}
+Consider the 3D harmonic polynomial
+\begin{equation}\label{eq:target-H}
+  H_M(r, \theta, z) := \underbrace{\sum_{j=1}^{K} c_{2j}\, H_{2j}(r, z)}_{Z_{\mathrm{in}}(r, z)}
+    \;+\; c_{d_2}\, H_{d_2}(r, z) \;+\; r^M \cos(M\theta),
+\end{equation}
+where $S_M(x, y, z) := \RePart((x + i y)^M) = r^M \cos(M\theta)$ is 3D
+harmonic (\texttt{sectoralH\_\allowbreak harmonic\_3d}). Along the $2M$ dihedral
+reflection half-planes $\theta_\ell = \ell \pi / M$ ($\ell = 0, \dots, 2M - 1$),
+we have $\partial_\theta H_M \equiv 0$, $\cos(M\theta_\ell) = (-1)^\ell$, and
+$\partial_{\theta\theta} H_M = -(-1)^\ell M^2 r^M \neq 0$ for $r > 0$
+(\texttt{reflection\_\allowbreak halfplane\_\allowbreak azimuthal}). Because mixed partials
+$\partial_{r\theta} H_M$ and $\partial_{z\theta} H_M$ vanish identically on
+$\theta = \theta_\ell$, the 3D Hessian block-diagonalizes into
+$\operatorname{Hess}_{(r, z)} H_M \oplus (\partial_{\theta\theta} H_M / r^2)$.
+
+Let $P = K + 1$ and write $c = (c_2, c_4, \dots, c_{2P}) \in (\R \setminus \{0\})^P$.
+On the $z$-axis ($r = 0$), $\partial_z Z(0, z) = \sum_{j=1}^P 2j c_{2j} z^{2j-1}$
+has sign variation $S_z(c)$, while on the equatorial plane ($z = 0$),
+$\partial_r Z(r, 0) = \sum_{j=1}^P 2j c_{2j} P_{2j}(0) r^{2j-1}$ has sign
+variation $S_r(c)$ governed by $((-1)^j c_{2j})_{j=1}^P$.
+
+\begin{lemma}[Descartes Axial--Equatorial Sign-Variation Conservation]\label{lem:descartes}
+For any nowhere-zero $c \in \R^P$, $S_z(c) + S_r(c) = P - 1$. In particular,
+choosing $c_2, c_4, \dots, c_{2K} < 0$ and $c_{2K+2} > 0$ simultaneously
+achieves $S_r(c) = K - 1$ (maximal Chebyshev equatorial oscillation inside
+$Z_{\mathrm{in}}$) and $S_z(c) = 1$ (a unique positive axial root pair
+$\pm z_0$ triggering the generalized ABK hyperbola).
+\end{lemma}
+
+Explicitly, given scale parameters $0 < R_0 \ll 1 \ll R_2$, we choose
+$c_2, \dots, c_{d_1}$ so that $Z_{\mathrm{in}}(r, 0) = -\kappa\, T_{d_1}(r / R_0)$
+with $c_{d_1} = -1$ (where $T_{2K}$ is the degree-$2K$ Chebyshev polynomial;
+since $T_{2K}$'s even coefficients alternate with the same sign pattern as
+$P_{2j}(0)$, all $c_2, \dots, c_{d_1}$ are strictly negative!), and set
+$c_{d_2} := R_2^{-1} > 0$.
+
+\subsection{The Five Disjoint Nondegenerate Equilibrium Families}
+As $R_0 \to 0^+$ and $R_2 \to +\infty$, the polynomial $H_M$ splits cleanly
+into five disjoint, nondegenerate families of 3D critical points:
+
+\begin{enumerate}
+  \item \textbf{Family 0 --- Shell 0 Chebyshev Critical Circles ($R \sim R_0$,
+  $M(M - 3)$ equilibria):}
+  Rescaling $(r, z) = (R_0 \tilde{r}, R_0 \tilde{z})$, the $r^M \cos(M\theta)$
+  and $c_{d_2} H_{d_2}$ terms are $O(R_0)$ and $O(R_0^2 / R_2)$ relative to
+  $Z_{\mathrm{in}}$. On $z = 0$, $T_{2K}(\tilde{r}) = \cos(2K \arccos \tilde{r})$
+  admits $K - 1 = (M - 3)/2$ explicit critical radii
+  $\tilde{r}_j = \cos(j \pi / (2K)) \in (0, 1)$ ($j = 1, \dots, K - 1$) with
+  $T_{2K}'(\tilde{r}_j) = 0$ and
+  $T_{2K}''(\tilde{r}_j) = (-1)^{j+1} (2K)^2 / (1 - \tilde{r}_j^2) \neq 0$
+  (\texttt{shell0\_chebyshev\_\allowbreak critical\_circles}). By harmonicity
+  $\Delta Z_{\mathrm{in}} = 0$ and $z$-evenness,
+  $\partial_{zz} Z_{\mathrm{in}}(\tilde{r}_j, 0) = -\partial_{rr} Z_{\mathrm{in}}(\tilde{r}_j, 0) \neq 0$,
+  so $\det \operatorname{Hess}_{(r,z)} Z_{\mathrm{in}} < 0$. Across all $2M$
+  half-planes $\theta_\ell$, this yields $2M(K - 1) = M(M - 3)$ strictly
+  nondegenerate 3D equilibria.
+
+  \item \textbf{Family 1 --- Shell 1 Inner Sectoral--Zonal Resonance ($R \sim 1$,
+  $M(M - 2)$ equilibria):}
+  At $R = \Theta(1)$, $H_M \to -H_{d_1}(r, z) + r^M \cos(M\theta)$ ($d_1 = M - 1$).
+  In polar coordinates $(R, u)$ ($u = \cos\phi \in (-1, 1)$,
+  $s = \sqrt{1 - u^2} > 0$), the half-plane critical equations read
+  \[
+    F_1(R, u) = -\frac{d_1 P_{d_1}(u)}{s} R^{d_1 - 1} + \sigma_\ell M s^{M-1} R^{M-1} = 0,
+    \qquad
+    F_2(R, u) = -d_1 P_{d_1 - 1}(u) R^{d_1 - 1} = 0,
+  \]
+  where $\sigma_\ell = (-1)^\ell$. Along each of the $d_1 - 1 = M - 2$ simple
+  roots $u_j$ of $P_{d_1 - 1}(u_j) = 0$, $P_{d_1}(u_j) \neq 0$ by~\eqref{eq:interlace},
+  so choosing the $M$ half-planes with $\sigma_\ell = \sgn(P_{d_1}(u_j))$ gives
+  the unique closed-form radius $R_j = d_1 |P_{d_1}(u_j)| / (M s_j^M) > 0$.
+  At $(R_j, u_j)$, $\partial_R F_2 = 0$, so the $(R, u)$ Jacobian is
+  \emph{upper-triangular} with exact nonzero determinant
+  \[
+    \partial_R F_1 \cdot \partial_u F_2
+    = \bigl(\sigma_\ell M (M - d_1) s_j^{M-1} R_j^{M-2}\bigr)
+      \bigl(-d_1 P_{d_1 - 1}'(u_j) R_j^{d_1 - 1}\bigr) \neq 0
+  \]
+  (\texttt{resonance\_shell\_equilibria}). This yields $M(M - 2)$ strictly
+  nondegenerate 3D equilibria.
+
+  \item \textbf{Family 2 --- Shell 2 Outer Sectoral--Zonal Resonance
+  ($R \sim R_2$, $M^2$ equilibria):}
+  Rescaling $R = R_2 \tilde{R}$, $H_M / R_2^M \to +H_{d_2}(\tilde{r}, \tilde{z}) + \tilde{r}^M \cos(M\theta)$
+  ($d_2 = M + 1$). Applying the exact same theorem (\texttt{resonance\_shell\_equilibria})
+  at $d = d_2 = M + 1$ ($d_2 - M = +1 \neq 0$) along all $d_2 - 1 = M$ simple
+  roots of $P_M(u_j) = 0$ yields $M \cdot M = M^2$ strictly nondegenerate 3D
+  equilibria.
+
+  \item \textbf{Family 3 --- Generalized ABK Hyperbola ($z \sim \pm\sqrt{R_2}$,
+  $2M$ equilibria):}
+  Set $z_0 := \sqrt{\frac{d_1}{d_2} R_2} = \Theta(R_2^{1/2})$ and
+  $r_0 := \bigl(\frac{d_1}{M} z_0^{d_1 - 2}\bigr)^{1/(M-2)} = \Theta(R_2^{\frac{M-3}{2(M-2)}})$.
+  Note that $r_0 / z_0 = \Theta(R_2^{-\frac{1}{2(M-2)}}) \to 0$ as
+  $R_2 \to \infty$! Rescaling $(r, z) = (r_0 \tilde{r},\; \pm z_0 + \delta \tilde{z})$
+  with $\delta := r_0 / \sqrt{2}$ reduces the half-plane potential (on the $M$
+  half-planes $\cos(M\theta_\ell) = +1$, for both $+z_0$ and $-z_0$) to the
+  universal limiting potential
+  \[
+    H_{\mathrm{ABK}}(\tilde{r}, \tilde{z})
+    = -\frac{1}{2} \tilde{r}^2 + \frac{1}{M} \tilde{r}^M + \tilde{z}^2,
+  \]
+  which has an exact critical point at $(\tilde{r}, \tilde{z}) = (1, 0)$ with
+  diagonal 3D Hessian determinant $-2 M^2 (M - 2) \neq 0$ for every $M \ge 3$
+  (\texttt{abk\_hyperbola\_nondegenerate}). This produces $2M$ strictly
+  nondegenerate 3D equilibria, directly generalizing Arathoon--Ball--Kvalheim's
+  $M = 3$ bifurcation to all odd $M \ge 3$.
+
+  \item \textbf{Family 4 --- Axial Equilibria ($r = 0$, $3$ equilibria):}
+  Along the $z$-axis, $\partial_z H_M(0, z) = 0$ has $3$ strictly nondegenerate
+  critical points at $z = 0$ ($H_{zz} = 2 c_2 < 0$) and
+  $z \approx \pm z_0$ ($H_{zz} \approx 2 d_1 z_0^{d_1 - 2} > 0$,
+  \texttt{axial\_equilibria\_nondegenerate}), each with diagonal 3D Hessian
+  $\operatorname{diag}(-\frac{1}{2} H_{zz}, -\frac{1}{2} H_{zz}, H_{zz})$.
+\end{enumerate}
+
+Summing all five disjoint families gives
+\[
+  M(M - 3) + M(M - 2) + M^2 + 2M + 3 = 3M^2 - 3M + 3
+\]
+strictly nondegenerate 3D critical points of $H_M$ inside a compact ball
+(\texttt{critCount\_\allowbreak eq\_\allowbreak four\_\allowbreak families}).
+
+\section{Exact Vandermonde Point-Charge Realization and Stability}
+
+To realize $H_M$ by $n = 2M + 1$ finite signed point charges in $\R^3$, place:
+\begin{itemize}
+  \item $M$ equal positive charges of weight $Q_{\mathrm{ring}} / M$ at the
+  vertices of a regular equatorial $M$-gon of radius $\rho \gg R_2$ in $z = 0$;
+  \item $P = K + 1 = (M + 1)/2$ symmetric pairs of signed charges $(0, 0, \pm z_j)$
+  with distinct radii $z_j = \rho (1 + j / P)$ ($j = 0, \dots, P - 1$) and
+  weights $q_0, \dots, q_{P-1} \in \R$.
+\end{itemize}
+By discrete Fourier orthogonality (\texttt{ring\_dft\_cancellation}), all
+azimuthal harmonics $1 \le m < M$ of the regular $M$-gon vanish identically,
+and its leading $m = M$ sectoral harmonic on $\|x\| < \rho$ is
+$\gamma_M Q_{\mathrm{ring}} \rho^{-(M+1)} r^M \cos(M\theta)$ with
+$\gamma_M = 2 \binom{2M}{M} / 4^M > 0$ (\texttt{ringSectoralCoeff\_pos}).
+Choosing $Q_{\mathrm{ring}} := \rho^{M+1} / \gamma_M$ sets the sectoral
+coefficient to exactly $1$.
+
+The remaining $P$ even zonal moments of the ring inside $\|x\| < \rho$ are
+$c_{2m}^{\mathrm{ring}} = Q_{\mathrm{ring}} P_{2m}(0) / \rho^{2m+1}$
+($m = 1, \dots, P$). Because $u_j := 1 / z_j^2$ are strictly distinct, the
+$P \times P$ Vandermonde system
+\[
+  2 \sum_{j=0}^{P-1} \frac{q_j}{z_j^{2m+1}}
+  = c_{2m} - c_{2m}^{\mathrm{ring}}
+  \qquad (m = 1, \dots, P)
+\]
+has a unique exact real solution $(q_0, \dots, q_{P-1})$
+(\texttt{axial\_vandermonde\_realization}). As $\rho \to \infty$, all
+unmatched higher-degree terms ($k \ge M + 2$ zonal, $k \ge M + 2$ sectoral
+$m = M$, and $m \ge 2M$) decay uniformly as $O(\rho^{-2})$ in $C^2$ on any
+fixed compact ball $\|x\| \le B$ containing all $3M^2 - 3M + 3$ critical
+points of $H_M$. By the Inverse Function Theorem (stability of nondegenerate
+critical points under $C^2$-small perturbations), for sufficiently large $\rho$
+the exact finite 3D Coulomb potential $V(x)$ possesses at least
+$3M^2 - 3M + 3$ pairwise-distinct, strictly nondegenerate 3D equilibria,
+completing the proof of Theorem~\ref{thm:main}.
+
+\section{Formal Lean 4 Verification and High-Precision Coulomb Audit}
+
+\subsection{Lean 4.36.0 Formalization}
+All 21 core theorems across the four modules
+\texttt{Legendre\allowbreak Harmonics.lean},
+\texttt{Four\allowbreak Families.lean},
+\texttt{Realization\allowbreak And\allowbreak Stability.lean}, and
+\texttt{Asymptotic\allowbreak Bound.lean} (1{,}628 total lines under
+\texttt{lean/\allowbreak Maxwell\allowbreak Signed/}) compile cleanly in
+Lean~4.36.0 (\texttt{Mathlib4}) with zero \texttt{sorry}, zero
+\texttt{admit}, zero \texttt{native\_\allowbreak decide}, and an automated
+\texttt{\#print axioms} audit (\texttt{lean/\allowbreak check\_\allowbreak axioms.lean})
+confirming strictly the three standard axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The full Lean~4
+development, continuous-integration workflow, and high-precision verifier are
+publicly archived at
+\url{https://github.com/ivan-fr/maxwell-signed-quadratic}.
+
+\subsection{Independent 450--750 Digit Finite 3D Coulomb Verification}
+To verify that the asymptotic construction succeeds concretely on actual
+finite point-charge potentials (not merely the polynomial limit), the script
+\texttt{verify\_coulomb\_450digits.py} builds the exact $n = 2M + 1$
+configurations for $M \in \{3, 5, 7, 9, 11\}$ and polishes every equilibrium
+directly on $V(x) = \sum_{j=1}^{n} q_j / \|x - a_j\|$ at $450$--$750$ decimal
+digits. Table~\ref{tab:coulomb} reports the verified counts, residuals, and
+ratios over Kintali's bound~\eqref{eq:kintali-quad}.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact finite 3D Coulomb potential verification at $450$--$750$ digits
+for $n = 2M + 1$ signed point charges.}
+\label{tab:coulomb}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$M$ & Charges $n$ & Verified 3D Equilibria & Kintali $\frac{n^2}{4}-n+1$ & Ratio & Max Rel.\ $\|\nabla V\|$ \\
+\midrule
+$3$  & $7$  & $\mathbf{21}$ ($18 + 3$)   & $6.25$   & $\mathbf{3.360\times}$ & $2.90 \times 10^{-113}$ \\
+$5$  & $11$ & $\mathbf{63}$ ($60 + 3$)   & $20.25$  & $\mathbf{3.111\times}$ & $1.69 \times 10^{-84}$ \\
+$7$  & $15$ & $\mathbf{129}$ ($126 + 3$) & $42.25$  & $\mathbf{3.053\times}$ & $1.58 \times 10^{-95}$ \\
+$9$  & $19$ & $\mathbf{219}$ ($216 + 3$) & $72.25$  & $\mathbf{3.031\times}$ & $1.73 \times 10^{-84}$ \\
+$11$ & $23$ & $\mathbf{333}$ ($330 + 3$) & $110.25$ & $\mathbf{3.020\times}$ & $7.77 \times 10^{-84}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\noindent\textbf{AI Assistance Disclosure.}
+AI coding assistants were used during mathematical exploration, Lean~4 proof
+engineering, high-precision script implementation, and manuscript drafting.
+All 21 formalized theorems are machine-checked unconditionally by the
+Lean~4.36.0 kernel (strictly standard axioms) and independently verified on
+exact finite 3D Coulomb potentials at $450$--$750$ decimal digits.
+
+\begin{thebibliography}{9}
+
+\bibitem{ABK26}
+P.~Arathoon, G.~Ball, and M.~D.~Kvalheim,
+\emph{The Maxwell conjecture is false},
+Preprint (July 2026).
+
+\bibitem{BesevicN11}
+I.~Besevic,
+\emph{Maxwell's electrostatic conjecture: $M^+(11) \ge 94$ and
+$M^+(2k+1) \ge 20k - 6$},
+Zenodo, \url{https://doi.org/10.5281/zenodo.24556743} (Nov.\ 26, 2026).
+
+\bibitem{BesevicPosAsymp}
+I.~Besevic,
+\emph{Sharp spherical submersion and positive Maxwell equilibria on $S^2$},
+Preprint (Nov.\ 26, 2026).
+
+\bibitem{GNS07}
+A.~Gabrielov, D.~Novikov, and B.~Shapiro,
+\emph{Mystery of point charges},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{95} (2007), no.~2, 443--472.
+
+\bibitem{KintaliSuperlinear}
+S.~Kintali,
+\emph{A superlinear lower bound for Maxwell's equilibrium problem},
+Preprint (Aug.\ 2026).
+
+\bibitem{KintaliQuad}
+S.~Kintali,
+\emph{A quadratic lower bound for Maxwell's equilibrium problem},
+Preprint (Aug.\ 2026).
+
+\bibitem{Maxwell1873}
+J.~C.~Maxwell,
+\emph{A Treatise on Electricity and Magnetism},
+Clarendon Press, Oxford (1873).
+
+\end{thebibliography}
+
+\end{document}

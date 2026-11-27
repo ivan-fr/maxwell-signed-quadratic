@@ -1,0 +1,43 @@
+name: Formal Lean 4 & 450-Digit Coulomb Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build MaxwellSigned Lean 4 library & audit axioms
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build MaxwellSigned
+          ! grep -rnE "\b(sorry|admit|axiom|native_decide)\b" MaxwellSigned/ MaxwellSigned.lean
+          lake env lean check_axioms.lean
+
+  verify-coulomb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 450-digit finite 3D Coulomb verifier (n = 7, 11, 15, 19, 23)
+        run: |
+          pip install --quiet numpy mpmath
+          python3 verify_coulomb_450digits.py 3 5 7 9 11

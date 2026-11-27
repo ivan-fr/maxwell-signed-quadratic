@@ -1,0 +1,23 @@
+import MaxwellSigned
+
+#print axioms MaxwellSigned.legendrePoly_simple_roots
+#print axioms MaxwellSigned.legendrePoly_interlacing_identity
+#print axioms MaxwellSigned.legendrePoly_interlace_ne_zero
+#print axioms MaxwellSigned.sectoralH_polar
+#print axioms MaxwellSigned.sectoralH_harmonic_3d
+#print axioms MaxwellSigned.reflection_halfplane_azimuthal
+#print axioms MaxwellSigned.shell0_chebyshev_critical_circles
+#print axioms MaxwellSigned.resonance_shell_equilibria
+#print axioms MaxwellSigned.abk_hyperbola_nondegenerate
+#print axioms MaxwellSigned.axial_equilibria_nondegenerate
+#print axioms MaxwellSigned.ring_dft_cancellation
+#print axioms MaxwellSigned.ringSectoralCoeff_pos
+#print axioms MaxwellSigned.axial_vandermonde_realization
+#print axioms MaxwellSigned.descartes_sign_conservation
+#print axioms MaxwellSigned.optimal_abk_sign_pattern
+#print axioms MaxwellSigned.critCount_eq_four_families
+#print axioms MaxwellSigned.exact_quadratic_formula
+#print axioms MaxwellSigned.strictly_beats_three_times_kintali
+#print axioms MaxwellSigned.beats_abk_10n_all_ge_9
+#print axioms MaxwellSigned.asymptotic_constant_tendsto
+#print axioms MaxwellSigned.axisymmetric_poincare_hopf_ceiling
