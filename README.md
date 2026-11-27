@@ -1,5 +1,9 @@
 # Tripling the Quadratic Lower Bound for Signed Maxwell Equilibria: $M(n) \ge (\frac{3}{4} - o(1)) n^2$
 
+[![CI](https://github.com/ivan-fr/maxwell-signed-quadratic/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan-fr/maxwell-signed-quadratic/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24587527.svg)](https://doi.org/10.5281/zenodo.24587527)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > **Main Theorem.** For $n$ signed point charges in $\mathbb{R}^3$, the maximum number $M(n)$ of isolated, strictly nondegenerate electrostatic equilibria satisfies, for every odd $M \ge 3$ ($n = 2M + 1$):
 > $$M(2M + 1) \ge 3 M^2 - 3 M + 3 = \frac{3}{4} n^2 - 3 n + \frac{21}{4} = 3\left(\frac{n^2}{4} - n + 1\right) + \frac{9}{4},$$
 > and consequently, for **every** integer $n \ge 7$,
@@ -7,6 +11,8 @@
 > **tripling** Shiva Kintali's August 2026 quadratic world record $M(n) \ge \frac{1}{4} n^2 - n + 1$ across all large $n$ and strictly exceeding $3\times$ Kintali's bound at every odd $M \ge 3$.
 
 **Author:** Ivan Besevic (ESIEE-IT, France — `ivan.besevic@edu.esiee-it.fr`, ORCID: [`0009-0004-4124-1465`](https://orcid.org/0009-0004-4124-1465))  
+**Zenodo Preprint & Archive (v1.0.0):** [`10.5281/zenodo.24587527`](https://doi.org/10.5281/zenodo.24587527) (Concept DOI: [`10.5281/zenodo.24587526`](https://doi.org/10.5281/zenodo.24587526))  
+**HexagonMath:** [`hexagon:2611.01192`](https://hexagonmath.org/submit/fbba2cae-91ef-42db-a142-4766d43a72e7)  
 **License:** MIT License
 
 ---
