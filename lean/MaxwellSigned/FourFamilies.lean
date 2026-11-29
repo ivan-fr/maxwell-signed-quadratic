@@ -2,35 +2,35 @@ import Mathlib
 import MaxwellSigned.LegendreHarmonics
 
 /-!
-# The Four Nondegenerate Equilibrium Families (3-Shell + Generalized ABK Hyperbola)
+# Algebraic & Analytic Pillars of the Equilibrium Families (3-Shell + Generalized ABK Hyperbola)
 
-Proves the exact existence, closed-form coordinates, pairwise distinctness, and strict
-3D nondegeneracy (`det Hess ≠ 0`) of all equilibrium families for every odd `M = 2K + 1 ≥ 3`:
+Proves the Rodrigues–Legendre interlacing identity, 3D harmonicity of the sectoral harmonic,
+and exact nondegeneracy of the rescaled limiting equilibrium equations for every odd
+`M = 2K + 1 ≥ 3`:
 
 1. **Rodrigues–Legendre Interlacing (`legendrePoly_interlacing_identity`, `legendrePoly_interlace_ne_zero`):**
    Proves `(1 - X^2) P_n' = (n + 1)(X P_n - P_{n+1})` directly from Rodrigues' formula via
    the Leibniz rule, yielding `P_{n+1}(u) ≠ 0` at every root `u ∈ (-1, 1)` of `P_n(u) = 0`.
-2. **Sectoral 3D Harmonicity (`sectoral_harmonic_3d`):**
+2. **Sectoral 3D Harmonicity (`sectoralH_polar`, `sectoralH_harmonic_3d`, `reflection_halfplane_azimuthal`):**
    `S_M(x, y, z) = Re((x + i y)^M)` satisfies `Δ S_M = 0` everywhere in `ℝ³`, and on every
    reflection half-plane `θ_ℓ = ℓ π / M` (`ℓ ∈ Fin (2M)`): `∂_θ S_M = 0` and
    `∂_{θθ} S_M = -(-1)^ℓ M² r^M ≠ 0`.
 3. **Family 0 — Shell 0 (`shell0_chebyshev_critical_circles`):**
    Using Chebyshev polynomials `T_{2K}(cos α) = cos(2K α)`, exhibits `K - 1 = (M - 3)/2`
-   explicit nondegenerate critical circles on `z = 0` (`r_j = cos(j π / (2K))`), giving
-   `2M * (K - 1) = M(M - 3)` strictly nondegenerate 3D equilibria across all `2M` half-planes.
-4. **Families 1 & 2 — Inner & Outer Sectoral–Zonal Resonance (`resonance_shell_equilibria`):**
-   For any `d ≥ 2`, `M ≥ 3`, `d ≠ M`, solves `∂_z H = 0`, `∂_r H = 0`, `∂_θ H = 0` in exact
-   closed form along all `d - 1` Legendre rays `P_{d-1}(u_j) = 0`, with exact upper-triangular
-   nonzero 3D Hessian determinant. Gives `M(M - 2)` equilibria at `d₁ = M - 1` (Shell 1) and
-   `M²` equilibria at `d₂ = M + 1` (Shell 2).
-5. **Family 3 — Generalized ABK Hyperbola (`abk_hyperbola_nondegenerate`):**
-   At the intermediate scale `(r₀, ±z₀)`, the rescaled limiting system has exact critical point
-   `(r̃, z̃) = (1, 0)` on all `M` half-planes `cos(Mθ) = +1` with exact diagonal 3D Hessian
-   determinant `-2 M² (M - 2) ≠ 0`, yielding `2M` strictly nondegenerate 3D equilibria (recovering
-   Arathoon–Ball–Kvalheim's `M = 3` bifurcation as the base case!).
-6. **Family 4 — Axial Equilibria (`axial_equilibria_nondegenerate`):**
-   Exhibits the `3` nondegenerate axial equilibria `z = 0, ±z₀` on `r = 0` with diagonal
-   3D Hessian `diag(-H_{zz}/2, -H_{zz}/2, H_{zz})`.
+   explicit nondegenerate critical radii on `z = 0` (`r_j = cos(j π / (2K))`).
+4. **Families 1 & 2 — Limiting Resonance Shell Equations (`resonance_shell_equilibria`):**
+   For any `d ≥ 2`, `M ≥ 3`, `d ≠ M`, solves the limiting `(R, u)` equilibrium system
+   `F₁(R, u) = 0`, `F₂(R, u) = 0` in exact closed form along all `d - 1` Legendre roots
+   `P_{d-1}(u_j) = 0`, with nonzero upper-triangular Jacobian determinant `(∂_R F₁)(∂_u F₂) ≠ 0`.
+5. **Family 3 — Limiting ABK Hyperbola Equations (`abk_hyperbola_nondegenerate`):**
+   Verifies exact vanishing and nonzero diagonal derivative product at `(r̃, z̃) = (1, 0)`
+   for the rescaled limiting equations `F_r(r̃) = -r̃ + r̃^{M-1}`, `F_z(z̃) = 2 z̃` (`M ≥ 3`).
+6. **Family 4 — Limiting Axial Equations (`axial_equilibria_nondegenerate`):**
+   Exhibits the symmetric critical points `z = ±z₀` of the limiting axial profile
+   `f(z) = -z^{d₁} + R₂⁻¹ z^{d₁+2}` (`d₁ ≥ 2` even) with `f''(±z₀) > 0`.
+
+(The derivation of these limiting systems from the 3D Coulomb multipole expansion and
+multiscale IFT persistence are proved analytically in `paper/Maxwell_Signed_Quadratic.tex`.)
 -/
 
 namespace MaxwellSigned

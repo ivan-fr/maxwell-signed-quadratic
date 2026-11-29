@@ -1,22 +1,16 @@
 import Mathlib
 
 /-!
-# Legendre Polynomials, Simple Roots, Interlacing, and 3D Zonal Solid Harmonics
+# Legendre Polynomials and Simple Roots via Rodrigues' Formula
 
-We construct Legendre polynomials `legendrePoly n : Polynomial ℝ` via Rodrigues' formula
+We construct the Legendre polynomials `legendrePoly n : Polynomial ℝ` via Rodrigues' formula
 `P_n(X) = (1 / (2^n * n!)) * (d/dX)^n ((X^2 - 1)^n)` and prove from first principles:
-1. `legendrePoly_eval_one`, `legendrePoly_eval_neg_one`, `legendrePoly_eval_zero_even`
+1. `natDegree_legendrePoly`: `deg P_n = n` for all `n`.
 2. `legendrePoly_simple_roots`: `P_n` has `n` strictly increasing simple roots in `(-1, 1)`
-   (proved cleanly via iterated Rolle's theorem on `(X^2 - 1)^n`!).
-3. `legendrePoly_recurrence` & `legendrePoly_deriv_identity`:
-   `(n + 1) P_{n+1} = (2n + 1) X P_n - n P_{n-1}` and
-   `(1 - X^2) P'_{n-1} = n (P_n - X P_{n-1})`.
-4. `legendrePoly_interlace_ne_zero`: at every root `u ∈ (-1, 1)` of `P_{n-1}(u) = 0`,
-   `P_n(u) ≠ 0` and `P'_{n-1}(u) ≠ 0`.
-5. `zonalH`: 3D cylindrical solid zonal harmonics `H_k(r, z) = R^k P_k(z / R)`,
-   their exact partial derivatives `∂_z H_k = k H_{k-1}`, Euler identity
-   `r ∂_r H_k + z ∂_z H_k = k H_k`, and 3D harmonicity
-   `∂_{rr} H_k + (1/r) ∂_r H_k + ∂_{zz} H_k = 0`.
+   (proved via iterated Rolle's theorem on `(X^2 - 1)^n`).
+
+The Rodrigues–Legendre interlacing identity `(1 - X^2) P_n' = (n + 1)(X P_n - P_{n+1})` and
+`legendrePoly_interlace_ne_zero` are proved in `MaxwellSigned/FourFamilies.lean`.
 -/
 
 namespace MaxwellSigned

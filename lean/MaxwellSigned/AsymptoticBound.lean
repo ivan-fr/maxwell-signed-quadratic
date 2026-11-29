@@ -16,10 +16,9 @@ Establishes the exact non-asymptotic and asymptotic consequences of the
 4. `beats_abk_10n_all_ge_9`: `N(M) > 10 * (2M + 1)` for every `M ≥ 9` (`n ≥ 19`: `219 > 190`).
 5. `asymptotic_constant_tendsto`: for ALL `n : ℕ` (via distant-charge padding),
    `bestLowerBound n / n² → 3 / 4` as `n → ∞`.
-6. `axisymmetric_poincare_hopf_ceiling`: sharp topological ceiling showing that any
-   perturbative (`ε → 0`) single-ring + axial configuration with `K` axial charges
-   and `M` ring charges (`n = K + M`) satisfies `c_circ * (2M) ≤ (n + 1)² / 4`,
-   explaining why Kintali's `n² / 4` is asymptotically sharp in the perturbative regime.
+6. `axisymmetric_ceiling_from_index_balance`: algebraic AM–GM implication from the
+   paper's 2D Poincaré–Hopf index balance `K + 2 = n_ax + 2 * c_circ + (ell + 1)` to
+   `4 * (c_circ * (2 * M)) ≤ (K + M + 1)²`.
 -/
 
 namespace MaxwellSigned
@@ -192,15 +191,12 @@ theorem asymptotic_constant_tendsto :
     rw [hrhs]
     nlinarith
 
-/-- **Perturbative Axisymmetric Poincaré–Hopf Ceiling:**
-    If an axisymmetric configuration of `K` axial charges and `L = 1` continuous ring
-    (discretized into `M` charges, total `n = K + M`) obeys the exact 2D Poincaré–Hopf
-    index balance `K + 2 - n_ax - 2 * c_circ = ℓ + 1 ≥ 1`, then splitting each critical
-    circle into `2M` points yields at most `(n + 1)² / 4` equilibria!
-    This explains why Kintali's `n² / 4` is asymptotically sharp for perturbative
-    single-ring axisymmetry, and why breaking `n² / 4 → 3n² / 4` requires our
-    non-perturbative `ε = Θ(1)` half-plane resonance! -/
-theorem axisymmetric_poincare_hopf_ceiling (K M c_circ n_ax ell : ℕ)
+/-- **Algebraic AM–GM Ceiling from the Axisymmetric Index Balance:**
+    Purely algebraic deduction: given the 2D Poincaré–Hopf index balance
+    `K + 2 = n_ax + 2 * c_circ + (ell + 1)` (proved analytically in Section 2 of the paper,
+    not formalized topologically in Lean), splitting `c_circ` critical circles into `2 * M`
+    equilibria satisfies `4 * (c_circ * (2 * M)) ≤ (K + M + 1)²`. -/
+theorem axisymmetric_ceiling_from_index_balance (K M c_circ n_ax ell : ℕ)
     (hph : K + 2 = n_ax + 2 * c_circ + (ell + 1)) :
     4 * (c_circ * (2 * M)) ≤ (K + M + 1) ^ 2 := by
   have hc : 2 * c_circ ≤ K + 1 := by omega

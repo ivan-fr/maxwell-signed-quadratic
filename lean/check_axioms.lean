@@ -20,4 +20,12 @@ import MaxwellSigned
 #print axioms MaxwellSigned.strictly_beats_three_times_kintali
 #print axioms MaxwellSigned.beats_abk_10n_all_ge_9
 #print axioms MaxwellSigned.asymptotic_constant_tendsto
-#print axioms MaxwellSigned.axisymmetric_poincare_hopf_ceiling
+#print axioms MaxwellSigned.axisymmetric_ceiling_from_index_balance
+#print axioms MaxwellSigned.coulombKernel_harmonic
+#print axioms MaxwellSigned.banach_persistence_3d
+#print axioms MaxwellSigned.signed_coulomb_approx_harmonic
+#print axioms MaxwellSigned.signed_harmonic_3M2_equilibria
+#print axioms MaxwellSigned.coulomb_signed_quadratic_equilibria
+#print axioms MaxwellSigned.coulomb_signed_quadratic_beats_3x_kintali
+#print axioms MaxwellSigned.coulomb_signed_quadratic_beats_abk
+#print axioms MaxwellSigned.coulomb_signed_quadratic_all_n

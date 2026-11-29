@@ -2,3 +2,8 @@ import MaxwellSigned.LegendreHarmonics
 import MaxwellSigned.FourFamilies
 import MaxwellSigned.RealizationAndStability
 import MaxwellSigned.AsymptoticBound
+import MaxwellSigned.Coulomb3D
+import MaxwellSigned.SignedMultipole
+import MaxwellSigned.HarmonicFamilies
+import MaxwellSigned.HarmonicFamilies2
+import MaxwellSigned.CoulombEndToEnd

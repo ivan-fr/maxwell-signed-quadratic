@@ -17,12 +17,13 @@ configuration (`M` equal positive charges on an equatorial ring of radius `ρ` p
    `q : Fin P → ℝ` such that
    `2 * ∑_{j : Fin P} q j / (z j)^(2*(m+1) + 1) = target m` for all `m : Fin P`.
    (Proved via `Matrix.det_vandermonde`!)
-4. `descartes_sign_conservation`: exact combinatorial conservation law
+4. `descartes_sign_conservation` & `optimal_abk_sign_pattern`: exact combinatorial conservation law
    `S_z(c) + S_r(c) = P - 1` for any nowhere-zero real coefficient vector `c : Fin P → ℝ`
    where `S_z` counts adjacent sign changes of `c` (axial roots) and `S_r` counts
    adjacent sign changes of `(-1)^k c_k` (equatorial `z = 0` critical circles).
-5. `uniform_c2_persistence_1d` & `banach_contraction_persistence_2d`: quantitative
-   persistence of isolated nondegenerate critical points under `C²` perturbations.
+
+(Quantitative IFT persistence to finite 3D Coulomb potentials is proved analytically in
+`paper/Maxwell_Signed_Quadratic.tex` and verified numerically in `verify_coulomb_450digits.py`.)
 -/
 
 namespace MaxwellSigned
